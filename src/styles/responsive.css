@@ -1,0 +1,86 @@
+/* Tablet: 768px - 1199px */
+@media (max-width: 1199px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: below 768px */
+@media (max-width: 767px) {
+  .dashboard-container {
+    padding: 0 var(--space-2);
+  }
+
+  .header-date {
+    display: none;
+  }
+
+  .page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-2);
+  }
+
+  .filter-control {
+    justify-content: space-between;
+  }
+
+  .filter-select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Switch table to mobile launch cards */
+  .table-wrapper {
+    display: none;
+  }
+
+  .launch-cards-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .launch-card {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .launch-card:last-child {
+    border-bottom: none;
+  }
+
+  .launch-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .launch-card-title-group {
+    min-width: 0;
+  }
+
+  .launch-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
