@@ -60,19 +60,3 @@ export async function fetchLaunches({
     hasNextPage: Boolean(response?.next),
   };
 }
-
-/**
- * Fetches aggregate launch statistics.
- */
-export async function fetchLaunchStats(signal) {
-  const totalRes = await apiRequest('/launches/?limit=1&lsp__name=SpaceX', {
-    method: 'GET',
-    signal,
-  });
-
-  return {
-    totalLaunches: totalRes?.count ?? 0,
-    successfulLaunches: 0,
-    upcomingLaunches: 0,
-  };
-}

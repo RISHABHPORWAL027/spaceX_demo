@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchLaunches, fetchLaunchStats } from '../api/launchService';
+import { fetchLaunches } from '../api/launchService';
 import {
   buildLaunchCacheKey,
-  buildResourceCacheKey,
   getCache,
   setCache,
 } from '../utils/cache';
@@ -11,8 +10,6 @@ import {
   MAX_LOAD_MORE_PAGES,
   PAGE_SIZE,
 } from '../utils/constants';
-
-const STATS_CACHE_KEY = buildResourceCacheKey('stats');
 
 /**
  * Deduplicates launches by `id` while preserving order.
@@ -44,36 +41,8 @@ export function useLaunches() {
   const [cacheStatus, setCacheStatus] = useState('idle'); // 'idle' | 'cache' | 'network' | 'offline-cache'
   const [apiConnected, setApiConnected] = useState(true);
 
-  const [stats, setStats] = useState(
-    () =>
-      getCache(STATS_CACHE_KEY) || {
-        totalLaunches: 0,
-        successfulLaunches: 0,
-        upcomingLaunches: 0,
-      }
-  );
-
   const activeRequestRef = useRef(null);
   const isFetchingMoreRef = useRef(false);
-
-  // Fetch aggregate stats with cache-then-network
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadStats() {
-      try {
-        const freshStats = await fetchLaunchStats(controller.signal);
-        setStats(freshStats);
-        setCache(STATS_CACHE_KEY, freshStats);
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        // Keep cached stats if network fails
-      }
-    }
-
-    loadStats();
-    return () => controller.abort();
-  }, []);
 
   // Load page 1 whenever selectedRocket changes (cache-then-network)
   const loadInitialPage = useCallback(async (rocketId) => {
@@ -226,7 +195,6 @@ export function useLaunches() {
 
   return {
     launches,
-    stats,
     selectedRocket,
     currentPage,
     hasMore,
